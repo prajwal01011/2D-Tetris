@@ -4,30 +4,51 @@
 
 
 int main(){
-    
-    InitWindow(800, 600, "Buttons");
+   
+
+    Color darkBlue ={44,44,127,255};
+    InitWindow(800, 600, "2D Tetris");
     SetTargetFPS(60);
     Texture2D background = LoadTexture("Graphics/background.png");
     Button startButton{"Graphics/start_button.png",{300,150},0.65}; 
     Button exitButton{"Graphics/exit_button.png", {300,300},0.65};
     bool exit = false;
+    bool isPlaying = false;
 
     while (WindowShouldClose() == false && exit == false) {
+
         Vector2 mousePosition = GetMousePosition(); 
         bool mousePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
-       
+
+           if (isPlaying == false){
+                if (startButton.isPressed(mousePosition,mousePressed)) {
+          
+                    isPlaying = true;
+
+        
+           
+                    } 
+                if (exitButton.isPressed(mousePosition,mousePressed)){
+                    exit = true; 
+                    }
+                    
+                }
+        //drawing
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawTexture(background,0,0,WHITE);
-        startButton.Draw(); 
-        exitButton.Draw();
+        if(isPlaying == false){
+            
+            DrawTexture(background,0,0,WHITE);
+            startButton.Draw(); 
+            exitButton.Draw();
+        }
+        else{
+         //Tetris game logic
+         
+            ClearBackground(darkBlue);
 
-        if (startButton.isPressed(mousePosition,mousePressed)) {
-            std::cout<<"startButton pressed\n";
-            } 
-        if (exitButton.isPressed(mousePosition,mousePressed)){
-            exit = true; 
-            }
+        }
+     
 
         EndDrawing();
 
