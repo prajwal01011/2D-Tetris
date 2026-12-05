@@ -1,5 +1,6 @@
-#include "headerfile.hpp"
+#include "button.hpp"
 #include <raylib.h>
+
 
 Button::Button(const char *imagePath, Vector2 imagePosition, float scale){
 
@@ -36,3 +37,4 @@ bool Button::isPressed(Vector2 mousePos, bool mousePressed){
     }
     return false;    
 }
+

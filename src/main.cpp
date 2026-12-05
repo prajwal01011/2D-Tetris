@@ -1,12 +1,12 @@
-#include <iostream>
+#include "button.hpp"
+#include "grid.hpp"
 #include <raylib.h>
-#include "headerfile.hpp"
-
 
 int main(){
    
 
     Color darkBlue ={44,44,127,255};
+    Color White = {255, 255, 255};
     InitWindow(800, 600, "2D Tetris");
     SetTargetFPS(60);
     Texture2D background = LoadTexture("Graphics/background.png");
@@ -14,9 +14,13 @@ int main(){
     Button exitButton{"Graphics/exit_button.png", {300,300},0.65};
     bool exit = false;
     bool isPlaying = false;
-
+    
+    Grid grid = Grid();
+    grid.Print();
+    
     while (WindowShouldClose() == false && exit == false) {
-
+       //menu or start window logic
+       
         Vector2 mousePosition = GetMousePosition(); 
         bool mousePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 
@@ -45,7 +49,8 @@ int main(){
         else{
          //Tetris game logic
          
-            ClearBackground(darkBlue);
+            ClearBackground(White);
+            
 
         }
      
