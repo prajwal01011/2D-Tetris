@@ -1,6 +1,8 @@
 #include "grid.hpp"
 #include <iostream>
+#include <raylib.h>
 #include <vector>
+#include "colors.hpp"
 
 
 Grid::Grid(){
@@ -9,7 +11,7 @@ Grid::Grid(){
     numCols = 10;
     cellSize = 30;
     Initialize();
-
+    colors = GetCellColors();
 } 
 
 void Grid::Initialize(){
@@ -38,9 +40,24 @@ void Grid::Print(){
 
 }
 
-std::vector<Color> Grid::GetCellColors(){
+ 
 
-    Color darkGrey = {26, 31, 40, 255};
-        
+void Grid::Draw(){
 
-}  
+    for (int row = 0; row < numRows; row++){
+
+        for (int column = 0; column < numCols; column++){
+
+            int cellValue = grid [row] [column];
+            DrawRectangle(column * cellSize+1, row * cellSize+1, cellSize-1 , cellSize-1, colors[cellValue] ); 
+
+        } 
+
+    } 
+
+
+
+
+
+
+} 

@@ -7,11 +7,12 @@ class Grid{
     public:
         Grid();
         void Initialize();
+        void Print();
+        void Draw();
         int grid [20] [10]; 
-        void Print(); 
-    private:
         
-        std::vector<Color> GetCellColors();
+    private:
+         
         int numRows;
         int numCols;
         int cellSize;
